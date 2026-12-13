@@ -10,7 +10,20 @@ permissions:
   contents: write
 
 jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Draft Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --draft \
+            --title "CleanArchiver ${GITHUB_REF_NAME}" \
+            --generate-notes
+
   release:
+    needs: create-release
     strategy:
       fail-fast: false
       matrix:
